@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Eau du robinet — le cas Rambouillet & Île-de-France — VERIDECO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;--navy-mid:#112240;--navy-light:#1B3460;
+  --gold:#C8972A;--gold-light:#E8B84B;--gold-pale:#F5E6C0;
+  --forest:#2D6A4F;--forest-mid:#40916C;
+  --water:#1B4F72;--red-warn:#8B1A1A;
+  --cream:#FAF7F2;--white:#FFFFFF;
+  --text-dark:#1A1A2E;--text-mid:#3D3D5C;--text-light:#7A7A9A;
+  --border:rgba(200,151,42,0.22);
+  --shadow-gold:0 8px 40px rgba(200,151,42,0.15);
+  --shadow-soft:0 4px 24px rgba(10,22,40,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.45rem;
+  letter-spacing:0.12em;color:#fff;text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;
+  font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy)!important;padding:8px 20px;border-radius:3px;font-weight:600!important;}
+.container{max-width:1200px;margin:0 auto;padding:0 40px;}
+.section{padding:90px 40px;}
+.label{display:inline-flex;align-items:center;gap:8px;
+  font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.label::before{content:'';display:block;width:22px;height:1px;background:var(--gold);}
+.h2{font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.2;color:var(--navy);margin-bottom:18px;}
+.h2-white{color:var(--white);}
+.lead{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;
+  line-height:1.75;color:var(--text-mid);margin-bottom:40px;max-width:640px;}
+.lead-white{color:rgba(255,255,255,0.62);}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);padding:13px 30px;border-radius:4px;text-decoration:none;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  transition:all .3s;box-shadow:0 4px 18px rgba(200,151,42,0.28);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,151,42,0.4);}
+.btn-ghost{display:inline-block;border:1px solid rgba(255,255,255,0.28);
+  color:#fff;padding:13px 30px;border-radius:4px;text-decoration:none;
+  font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+footer{background:var(--navy);border-top:1px solid var(--border);padding:36px 40px;}
+.footer-inner{max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;}
+.footer-brand span{color:var(--gold);}
+.footer-sub{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:3px;}
+.footer-links{display:flex;gap:20px;list-style:none;}
+.footer-links a{font-size:0.72rem;color:rgba(255,255,255,0.35);
+  text-decoration:none;text-transform:uppercase;letter-spacing:0.1em;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2);text-align:right;line-height:1.6;}
+
+/* ARTICLE */
+.article-hero{background:linear-gradient(160deg,var(--navy),var(--navy-mid));
+  padding:120px 40px 70px;position:relative;overflow:hidden;}
+.article-hero::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,151,42,0.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(200,151,42,0.04) 1px,transparent 1px);
+  background-size:55px 55px;}
+.article-hero-inner{max-width:840px;margin:0 auto;position:relative;z-index:1;}
+.article-back{display:inline-flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.75rem;
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:28px;transition:color .3s;}
+.article-back:hover{color:var(--gold);}
+.article-cat{display:inline-block;font-size:0.68rem;letter-spacing:0.16em;
+  text-transform:uppercase;padding:5px 14px;border-radius:3px;margin-bottom:16px;font-weight:600;}
+.article-body{max-width:840px;margin:0 auto;padding:70px 40px 100px;}
+.article-body h2{font-family:'Playfair Display',serif;font-size:1.55rem;
+  color:var(--navy);margin:48px 0 16px;line-height:1.25;}
+.article-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;
+  color:var(--navy);margin:32px 0 12px;}
+.article-body p{font-size:0.92rem;line-height:1.85;color:var(--text-mid);margin-bottom:18px;}
+.article-body ul{margin:0 0 20px 20px;}
+.article-body ul li{font-size:0.9rem;line-height:1.8;color:var(--text-mid);margin-bottom:6px;}
+.source-box{background:rgba(200,151,42,0.06);border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;padding:18px 22px;margin:24px 0;
+  font-size:0.82rem;line-height:1.7;color:var(--text-mid);}
+.source-box strong{color:var(--navy);display:block;margin-bottom:4px;}
+.warn-box{background:#FFF3E0;border-left:3px solid #E65100;
+  border-radius:0 6px 6px 0;padding:18px 22px;margin:24px 0;}
+.warn-box strong{color:#E65100;display:block;margin-bottom:4px;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;}
+.warn-box p{font-size:0.84rem;line-height:1.7;color:#5D3A1A;margin:0;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0;}
+.stat-box{background:var(--white);border:1px solid rgba(10,22,40,0.1);
+  border-radius:8px;padding:22px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);display:block;}
+.stat-lab{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--text-light);display:block;margin-top:4px;}
+.data-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:0.84rem;}
+.data-table th{background:var(--navy);color:var(--white);padding:12px 16px;
+  text-align:left;font-weight:500;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;}
+.data-table td{padding:10px 16px;border-bottom:1px solid rgba(10,22,40,0.07);color:var(--text-mid);}
+.data-table tr:nth-child(even) td{background:rgba(10,22,40,0.025);}
+.data-table td.danger{color:#C62828;font-weight:600;}
+.data-table td.ok{color:#2E7D32;font-weight:600;}
+.article-cta{background:linear-gradient(135deg,var(--navy),var(--navy-light));
+  border-radius:12px;padding:48px;text-align:center;margin-top:60px;}
+.article-cta h3{font-family:'Playfair Display',serif;font-size:1.4rem;
+  color:var(--gold-light);margin-bottom:14px;}
+.article-cta p{font-size:0.88rem;color:rgba(255,255,255,0.6);margin-bottom:28px;line-height:1.7;}
+
+/* BLOG CARDS */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.article-card{background:var(--white);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(10,22,40,0.08);transition:all .35s;text-decoration:none;display:block;}
+.article-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-gold);}
+.card-header{padding:28px 28px 0;position:relative;}
+.card-cat{display:inline-block;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;
+  padding:4px 12px;border-radius:3px;margin-bottom:14px;font-weight:600;}
+.cat-eau{background:#E8F5E9;color:#1B5E20;}
+.cat-emf{background:#E3F2FD;color:#0D47A1;}
+.cat-sante{background:#FFF3E0;color:#E65100;}
+.cat-analyse{background:#F3E5F5;color:#4A148C;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.1rem;
+  line-height:1.3;color:var(--navy);margin-bottom:12px;}
+.card-excerpt{font-size:0.83rem;line-height:1.65;color:var(--text-mid);
+  padding:0 28px 20px;}
+.card-footer{padding:14px 28px;border-top:1px solid rgba(10,22,40,0.06);
+  display:flex;align-items:center;justify-content:space-between;}
+.card-time{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);}
+.card-arrow{color:var(--gold);font-size:1rem;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .container{padding:0 20px;}
+  .section{padding:60px 20px;}
+  .articles-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .article-body{padding:40px 20px 70px;}
+  .article-hero{padding:100px 20px 50px;}
+  .footer-inner{flex-direction:column;text-align:center;}
+  .footer-links{justify-content:center;}
+  .footer-copy{text-align:center;}
+}
+
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">VERI<span>DECO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="blog.html">Nos dossiers</a></li>
+    <li><a href="philosophie.html">Notre philosophie</a></li>
+    <li><a href="renovation.html">Décoration & Sinistres</a></li>
+    <li><a href="index.html#concept" class='active'>Concept</a></li>
+    <li><a href="index.html#profil" class='active'>Ingénieur</a></li>
+    <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-inner">
+    <a href="blog.html" class="article-back">← Retour aux dossiers</a>
+    <span class="article-cat cat-analyse">Analyse</span>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);
+      line-height:1.15;color:var(--white);margin-bottom:14px;">Eau du robinet — le cas Rambouillet & Île-de-France</h1>
+    <p style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+      color:rgba(255,255,255,0.35);">14 min de lecture · VERIDECO · Sources vérifiables</p>
+  </div>
+</div>
+<div class="article-body">
+
+<h2>Ce que contient réellement votre eau</h2>
+<p>L'eau du robinet en Île-de-France est conforme aux normes réglementaires. 
+Mais « conforme » ne signifie pas « optimale pour la santé ». Les analyses officielles 
+révèlent la présence de substances dont les effets à long terme, 
+en exposition chronique et en cocktail, ne sont pas évalués par la réglementation actuelle.</p>
+
+<h2>Chlorothalonil R471811 — le métabolite omniprésent</h2>
+<p>Le chlorothalonil est un fongicide interdit en Europe depuis 2019. 
+Son métabolite R471811, plus stable que la molécule mère, persiste dans les nappes phréatiques 
+et se retrouve dans l'eau potable. Selon l'ANSES, <strong>22% des réseaux français</strong> 
+présentent des dépassements du seuil de 0,1 µg/L pour ce métabolite.</p>
+
+<div class="stat-row">
+  <div class="stat-box"><span class="stat-num">22%</span><span class="stat-lab">Réseaux français contaminés</span></div>
+  <div class="stat-box"><span class="stat-num">×9</span><span class="stat-lab">Dépassement seuil localement</span></div>
+  <div class="stat-box"><span class="stat-num">0,1 µg/L</span><span class="stat-lab">Seuil réglementaire</span></div>
+</div>
+
+<div class="source-box">
+<strong>Source officielle</strong>
+ANSES, "Campagne nationale d'occurrence des métabolites de pesticides dans l'eau 
+destinée à la consommation humaine", 2023. Données actualisées 2024.
+</div>
+
+<h2>PFAS — les polluants éternels</h2>
+<p>Les PFAS (substances per- et polyfluoroalkylées) sont des composés synthétiques 
+quasi indestructibles. Utilisés depuis les années 1950 dans les emballages alimentaires, 
+les revêtements antiadhésifs et les mousses anti-incendie, ils contaminent durablement 
+les nappes phréatiques. En Île-de-France, des concentrations de PFAS ont été mesurées 
+dans plusieurs points de captage.</p>
+
+<div class="warn-box">
+<strong>Polluants éternels</strong>
+<p>Les PFAS ne se dégradent pas dans l'environnement. Ils s'accumulent dans l'organisme 
+(foie, os, sang) avec une demi-vie de plusieurs années. Effets documentés : 
+perturbation thyroïdienne, immunodépression, cancers du rein et du testicule.</p>
+</div>
+
+<h2>Perchlorates</h2>
+<p>Les perchlorates, issus de l'industrie pyrotechnique et des engrais, 
+perturbent la fonction thyroïdienne en inhibant la captation d'iode. 
+Ils sont particulièrement préoccupants pour les femmes enceintes et les nourrissons. 
+Des concentrations supérieures à 4 µg/L ont été mesurées en Île-de-France.</p>
+
+<h2>Architecture de filtration adaptée</h2>
+<p>Face à ce cocktail de contaminants, une architecture de filtration à domicile efficace 
+combine plusieurs niveaux de traitement : pré-filtration sédimentaire, 
+charbon actif haute performance (élimination du chlore, pesticides, COV), 
+résine anionique spécifique (PFAS, perchlorates), et optionnellement 
+une lampe UV pour la sécurité bactériologique. 
+Cette architecture protège des contaminants identifiés tout en préservant 
+la qualité organoleptique de l'eau.</p>
+
+  <div class="article-cta">
+    <h3>Ce dossier vous a éclairé ?</h3>
+    <p>Si vous souhaitez comprendre votre situation personnelle — qualité de votre eau, 
+    exposition de votre habitat — je suis disponible pour un diagnostic gratuit.</p>
+    <a href="index.html#contact" class="btn-primary">Prendre contact</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">VERI<span>DECO</span></div>
+      <div class="footer-sub">Véritable Décoration Holistique et Vitalité Intérieure — depuis 2007</div>
+      <div style="font-size:0.68rem;color:rgba(255,255,255,0.22);margin-top:4px;">
+        Siège : 27 rue Guy de la Vasselais — 28700 Saint-Symphorien-le-Château</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="blog.html">Dossiers</a></li>
+      <li><a href="philosophie.html">Philosophie</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 VERIDECO<br>SIRET 494 281 637</div>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
